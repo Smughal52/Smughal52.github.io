@@ -120,6 +120,12 @@ h2{font-size:clamp(28px,4vw,40px);letter-spacing:-.035em;font-weight:600;line-he
 .term pre{padding:18px 20px;overflow:auto;color:#cfcfcf}
 .c{color:#5f5f5f}.g{color:#3ecf8e}.p{color:#7aa2ff}
 
+.oss+.oss{margin-top:16px}
+.oss .eyebrow{font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:8px}
+.oss.stack{grid-template-columns:minmax(0,1fr)}
+.oss>*{min-width:0}
+.oss.stack .term{border-left:0;border-top:1px solid var(--line)}
+
 /* experience */
 .xp{border-top:1px solid var(--line)}
 .xrow{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
@@ -259,7 +265,7 @@ section h2,section .lede,section .kicker{transition:opacity .8s,transform .8s}
   <a class="logo" href="#/"><i>SS</i>Sana Saghir</a>
   <div class="links">
     <a href="#/" data-jump="projects">Projects</a>
-    <a href="#/" data-jump="oss">Open source</a>
+    <a href="#/" data-jump="oss">Automation</a>
     <a href="#/" data-jump="experience">Experience</a>
     <a href="#/" data-jump="skills">Skills</a>
   </div>
@@ -319,11 +325,12 @@ section h2,section .lede,section .kicker{transition:opacity .8s,transform .8s}
   </div></section>
 
   <section id="oss"><div class="wrap">
-    <div class="kicker">02 · Open source</div>
-    <h2>Automation framework.</h2>
-    <p class="lede">A public repo you can clone and run green in minutes, with no accounts or external services needed.</p>
+    <div class="kicker">02 · Automation</div>
+    <h2>Test automation.</h2>
+    <p class="lede">A public framework you can clone and run in minutes, and the UI and API suite I work on at HockeyFood.</p>
     <div class="oss">
       <div class="l">
+        <div class="eyebrow">Open source</div>
         <h3>playwright-pytest-qa-framework</h3>
         <p>UI and API test automation for a bundled demo shop (login, catalogue, cart, checkout).</p>
         <ul>
@@ -353,6 +360,7 @@ section h2,section .lede,section .kicker{transition:opacity .8s,transform .8s}
 <span class="c">└─</span> reporting/  <span class="c">html report</span></pre>
       </div>
     </div>
+    <div class="oss" id="hf-auto"></div>
   </div></section>
 
   <section id="experience"><div class="wrap">
@@ -368,7 +376,7 @@ section h2,section .lede,section .kicker{transition:opacity .8s,transform .8s}
     <p class="lede">Tools I've used on real projects.</p>
     <div class="sgrid">
       <div><h5>Testing</h5><div class="tags"><span class="tag">Functional</span><span class="tag">Regression</span><span class="tag">Exploratory</span><span class="tag">Integration</span><span class="tag">UAT</span><span class="tag">Risk-based</span><span class="tag">Cross-browser</span><span class="tag">Mobile</span><span class="tag">Usability</span><span class="tag">AI/LLM</span></div></div>
-      <div><h5>Automation &amp; API</h5><div class="tags"><span class="tag">Playwright (Python)</span><span class="tag">Selenium (Java)</span><span class="tag">Cypress</span><span class="tag">Cucumber</span><span class="tag">pytest</span><span class="tag">Postman</span><span class="tag">Swagger</span><span class="tag">REST</span></div></div>
+      <div><h5>Automation &amp; API</h5><div class="tags"><span class="tag">Playwright (TypeScript)</span><span class="tag">Playwright (Python)</span><span class="tag">Selenium (Java)</span><span class="tag">Cypress</span><span class="tag">Cucumber</span><span class="tag">pytest</span><span class="tag">Postman</span><span class="tag">Swagger</span><span class="tag">REST</span></div></div>
       <div><h5>Performance &amp; data</h5><div class="tags"><span class="tag">JMeter</span><span class="tag">Locust</span><span class="tag">k6</span><span class="tag">SQL</span><span class="tag">Azure Data Studio</span></div></div>
       <div><h5>Process &amp; platforms</h5><div class="tags"><span class="tag">Scrum</span><span class="tag">Kanban</span><span class="tag">STLC</span><span class="tag">Jira</span><span class="tag">Qase</span><span class="tag">Confluence</span><span class="tag">iOS</span><span class="tag">Android</span><span class="tag">Smart TV</span></div></div>
     </div>
@@ -423,8 +431,19 @@ const P = [
       "Role-based access for club, admin and super-admin users",
       "Investigated API timeouts, duplicate content and date-handling defects by comparing mobile API responses with the UI and querying the data in SQL"
     ],
-    tools:["Postman","Swagger","JMeter","Locust","k6","Playwright (Python)","SQL","Qase","Jira"],
-    types:["Functional","Regression","Exploratory","API","Performance","AI/LLM","Release sign-off"] },
+    tools:["Postman","Swagger","JMeter","Locust","k6","Playwright (TypeScript)","Playwright (Python)","SQL","Qase","Jira"],
+    types:["Functional","Regression","Exploratory","API","Performance","AI/LLM","Release sign-off"],
+    auto:{ title:"HockeyFood UI + API test suite",
+      about:"My Playwright and TypeScript tests for the HockeyFood web portal: 175 tests across five modules, 120 UI and 55 API.",
+      points:[
+        "UI flows: create, edit, delete, search, filters, image upload and a drag-and-drop weekly planner",
+        "API tests: create, read, update and delete, validation, length limits, 401, 403 and 404",
+        "Role checks: what a club admin can and can't do next to a super admin, in the UI and the API",
+        "Page Object Model, with locators, pages and test data kept apart",
+        "Each test creates its own data and cleans it up afterwards",
+        "Smoke tests passing in CI, run before each deploy; regression tests run after it"
+      ],
+      stack:["Playwright","TypeScript","Page Object Model","REST API"] } },
 
   { id:"tennisfood", links:[["Website", "https://tennisfood.nl/"]], name:"TennisFood", cat:"Sports-tech", org:"Sideline Agency", period:"Oct 2025 – Present",
     grad:"linear-gradient(135deg,#3a3a00,#b5a300 55%,#f2e86d)",
@@ -574,6 +593,26 @@ function card(p){
     </div></a>`;
 }
 
+const RUN = `<div class="term"><div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c"># my modules         UI   API</span>
+Learning Lines     <span class="g">  26    35</span>
+Library            <span class="g">  19    20</span>
+Age Categories     <span class="g">  32</span>     <span class="c">·</span>
+Teams              <span class="g">  28</span>     <span class="c">·</span>
+Suppliers          <span class="g">  15</span>     <span class="c">·</span>
+<span class="c">─────────────────────────────</span>
+tests              <span class="g"> 120    55</span>
+
+<span class="c"># before a deploy</span>
+<span class="p">$</span> npx playwright test --grep @smoke
+<span class="g">✓ passing in CI</span>
+
+<span class="c"># after a deploy</span>
+<span class="p">$</span> npx playwright test --grep @regression</pre></div>`;
+const autoPanel = (a,link="") => `<div class="l"><div class="eyebrow">At work · private repo</div><h3>${esc(a.title)}</h3><p>${esc(a.about)}</p>
+  <ul>${a.points.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><div class="tags">${tags(a.stack)}</div>${link}</div>${RUN}`;
+$("#hf-auto").innerHTML = autoPanel(P.find(p=>p.id==="hockeyfood").auto, `<a class="btn" style="margin-top:22px" href="#/p/hockeyfood">See the HockeyFood project →</a>`);
+
 function renderHome(cat="All"){
   const cats = ["All",...new Set(P.map(p=>p.cat))];
   $("#filters").innerHTML = cats.map(c=>`<button class="${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
@@ -617,6 +656,7 @@ function renderDetail(id){
       <div>
         <div class="blk"><h3>Overview</h3><p>${esc(p.about)}</p></div>
         <div class="blk"><h3>What I tested &amp; delivered</h3><ul class="chk">${p.tested.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+        ${p.auto?`<div class="blk"><h3>Test automation</h3><div class="oss stack">${autoPanel(p.auto)}</div></div>`:""}
       </div>
       <aside class="side">
         <div class="box"><h5>Testing types</h5><div class="tags" style="margin-top:0">${tags(p.types)}</div></div>
